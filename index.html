@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoC Base Hub - Best Clash of Clans Bases</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <!-- Navbar (Admin Button Removed) -->
+    <nav class="bg-gray-800 p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-center md:justify-start items-center">
+            <a href="index.html" class="text-2xl font-bold text-yellow-500 hover:text-yellow-400 transition flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> CoC Base Hub
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-20 bg-gradient-to-b from-gray-800 to-gray-900">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 mb-4">
+            Find the Perfect Base Layout
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl mb-8">War, Farming, CWL, and Anti 2-Star Bases for all Townhalls!</p>
+    </header>
+
+    <!-- Townhall Selection Grid -->
+    <main class="container mx-auto px-4 py-10">
+        <h2 class="text-3xl font-bold text-center border-b-2 border-yellow-500 pb-2 inline-block mb-10">Select Townhall</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6" id="th-grid">
+            <!-- JavaScript will populate this -->
+        </div>
+    </main>
+
+    <!-- Footer & User Submission Section -->
+    <footer class="bg-gray-800 mt-20 pt-10 pb-5 border-t-4 border-yellow-500">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+                <h3 class="text-2xl font-bold text-yellow-500 mb-4">CoC Base Hub ⚡</h3>
+                <p class="text-gray-400">The ultimate collection of Clash of Clans base layouts. Copy links directly to your game and dominate your enemies!</p>
+            </div>
+            
+            <!-- Updated User Submit Form with Image Upload -->
+            <div class="bg-gray-700 p-6 rounded-lg shadow-xl">
+                <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-share-nodes"></i> Share Your Base With Us</h3>
+                <form id="submit-base-form" class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white focus:outline-none focus:border-yellow-500" required>
+                    
+                    <select class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white focus:outline-none focus:border-yellow-500" required>
+                        <option value="">Select Townhall</option>
+                        <option value="18">Townhall 18</option>
+                        <option value="17">Townhall 17</option>
+                        <option value="16">Townhall 16</option>
+                        <option value="15">Townhall 15</option>
+                        <option value="14">Townhall 14</option>
+                        <option value="13">Townhall 13</option>
+                        <option value="12">Townhall 12</option>
+                        <option value="11">Townhall 11</option>
+                        <option value="10">Townhall 10</option>
+                        <option value="9">Townhall 9</option>
+                    </select>
+
+                    <input type="url" placeholder="Paste Base Link Here" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white focus:outline-none focus:border-yellow-500" required>
+                    
+                    <!-- Direct Image Upload Custom UI -->
+                    <label class="block w-full p-3 rounded bg-gray-900 border border-gray-600 border-dashed text-center text-gray-400 cursor-pointer hover:border-yellow-500 hover:text-yellow-400 transition">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl mb-1"></i>
+                        <span id="user-file-text" class="block">Upload Base Screenshot</span>
+                        <input type="file" id="user-base-img" class="hidden" accept="image/*" required>
+                    </label>
+
+                    <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 rounded transition">Submit Base</button>
+                </form>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 mt-10">
+            &copy; 2024 CoC Base Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/bases.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

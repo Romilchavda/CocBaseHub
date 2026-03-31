@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Smooth fade in animation */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <!-- 1. LOGIN SECTION -->
+    <div id="login-section" class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-sm border border-gray-700 fade-in">
+        <div class="text-center mb-6">
+            <i class="fa-solid fa-user-shield text-5xl text-yellow-500 mb-3"></i>
+            <h2 class="text-2xl font-bold">Admin Login</h2>
+            <p class="text-gray-400 text-sm">Authorized Personnel Only</p>
+        </div>
+        
+        <form id="login-form" class="space-y-5">
+            <div>
+                <label class="block text-gray-400 text-sm mb-1">Admin ID</label>
+                <div class="relative">
+                    <i class="fa-solid fa-user absolute left-3 top-3 text-gray-500"></i>
+                    <input type="text" id="admin-id" class="w-full p-2 pl-10 rounded bg-gray-900 border border-gray-600 focus:outline-none focus:border-yellow-500" placeholder="Enter ID" required>
+                </div>
+            </div>
+            <div>
+                <label class="block text-gray-400 text-sm mb-1">Password</label>
+                <div class="relative">
+                    <i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i>
+                    <input type="password" id="admin-pass" class="w-full p-2 pl-10 rounded bg-gray-900 border border-gray-600 focus:outline-none focus:border-yellow-500" placeholder="Enter Password" required>
+                </div>
+            </div>
+            <p id="login-error" class="text-red-500 text-sm hidden text-center">Invalid ID or Password!</p>
+            <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 rounded transition">Login</button>
+        </form>
+        <a href="index.html" class="block text-center mt-4 text-gray-500 text-sm hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <!-- 2. DASHBOARD SECTION (Hidden by Default) -->
+    <div id="dashboard-section" class="hidden bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-2xl border border-gray-700 fade-in">
+        <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+            <h2 class="text-3xl font-bold text-yellow-500"><i class="fa-solid fa-gauge-high"></i> Upload New Base</h2>
+            <button id="logout-btn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm font-bold transition"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+        
+        <form id="add-base-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-gray-400 mb-1">Base Name / Title</label>
+                    <input type="text" placeholder="e.g. Pro Anti-3 Star" class="w-full p-2 rounded bg-gray-900 border border-gray-600 focus:border-yellow-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-1">Townhall Level</label>
+                    <select class="w-full p-2 rounded bg-gray-900 border border-gray-600 focus:border-yellow-500" required>
+                        <option value="18">TH 18</option>
+                        <option value="17">TH 17</option>
+                        <option value="16">TH 16</option>
+                        <option value="15">TH 15</option>
+                        <option value="14">TH 14</option>
+                        <option value="13">TH 13</option>
+                        <option value="12">TH 12</option>
+                        <option value="11">TH 11</option>
+                        <option value="10">TH 10</option>
+                        <option value="9">TH 9</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-gray-400 mb-1">Select Tags</label>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm bg-gray-900 p-3 rounded border border-gray-600">
+                    <label class="cursor-pointer"><input type="checkbox" value="War Base" class="mr-2"> War Base</label>
+                    <label class="cursor-pointer"><input type="checkbox" value="Farming" class="mr-2"> Farming</label>
+                    <label class="cursor-pointer"><input type="checkbox" value="Anti 2 Star" class="mr-2"> Anti 2 Star</label>
+                    <label class="cursor-pointer"><input type="checkbox" value="CWL Base" class="mr-2"> CWL Base</label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-gray-400 mb-1">CoC Base Copy Link</label>
+                <input type="url" placeholder="https://link.clashofclans.com/..." class="w-full p-2 rounded bg-gray-900 border border-gray-600 focus:border-yellow-500" required>
+            </div>
+
+            <!-- Direct Image Upload in Admin -->
+            <div>
+                <label class="block text-gray-400 mb-1">Upload Base Image</label>
+                <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-600 border-dashed rounded-lg cursor-pointer bg-gray-900 hover:border-yellow-500 transition">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <i class="fa-regular fa-image text-3xl text-gray-400 mb-2"></i>
+                        <p id="admin-file-text" class="text-sm text-gray-400">Click to upload image</p>
+                    </div>
+                    <input type="file" id="admin-base-img" class="hidden" accept="image/*" required>
+                </label>
+                <!-- Image Preview box -->
+                <img id="image-preview" class="hidden mt-3 max-h-48 rounded mx-auto border border-gray-600">
+            </div>
+
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded transition mt-4"><i class="fa-solid fa-upload"></i> Publish Base to Website</button>
+        </form>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

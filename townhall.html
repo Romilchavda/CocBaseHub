@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Townhall Bases - CoC Base Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-yellow-500 flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            <h1 id="th-title" class="text-2xl font-bold text-white">Townhall X Bases</h1>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Hashtag Filters -->
+        <div class="flex flex-wrap gap-3 justify-center mb-10" id="filters">
+            <button class="filter-btn active bg-yellow-500 text-gray-900 px-4 py-2 rounded-full font-bold" data-filter="all">All</button>
+            <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full font-bold transition" data-filter="War Base">War Base</button>
+            <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full font-bold transition" data-filter="CWL Base">CWL Base</button>
+            <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full font-bold transition" data-filter="Farming">Farming</button>
+            <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full font-bold transition" data-filter="Anti 2 Star">Anti 2 Star</button>
+            <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full font-bold transition" data-filter="Anti Air">Anti Air</button>
+        </div>
+
+        <!-- Bases Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="bases-grid">
+            <!-- Cards will be injected by JS -->
+        </div>
+    </div>
+
+    <script src="js/bases.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

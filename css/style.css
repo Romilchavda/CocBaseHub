@@ -1,0 +1,20 @@
+/* css/style.css */
+/* Tailwind already handles 99% of styling, adding some smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for gaming vibe */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #1f2937; /* gray-800 */
+}
+::-webkit-scrollbar-thumb {
+    background: #eab308; /* yellow-500 */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ca8a04;
+}
